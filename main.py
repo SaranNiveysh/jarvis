@@ -6,6 +6,8 @@ load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
+conversation = []
+
 print("JARVIS: Hello! I am ready.")
 
 while True:
@@ -15,9 +17,13 @@ while True:
         print("JARVIS: Goodbye!")
         break
 
+    conversation.append(user)
+
     response = client.models.generate_content(
         model="gemini-3.6-flash",
-        contents=user
+        contents=conversation
     )
+
+    conversation.append(response.text)
 
     print("JARVIS:", response.text)
